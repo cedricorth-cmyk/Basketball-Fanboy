@@ -5,7 +5,7 @@ Wie sahen NBA-Teams früher aus? Kader, Trainer, Trikots sowie Zu- und Abgänge 
 
 Starten: `index.html` im Browser öffnen (kein Build nötig).
 
-Stand: alle 30 Teams (Daten vom 22.12.2026). Der automatische Abgleich mit ESPN für 2024/25 bis 2026/27 läuft noch.
+Stand: alle 30 Teams (Daten vom 22.12.2026). Kader, Nummern, Bilanzen und Playoffs sind automatisch mit den ESPN-Spielprotokollen abgeglichen.
 
 - `data/teams.js` – alle 30 Teams mit Farben
 - `data/<team>.js` – Daten je Team, werden beim Öffnen nachgeladen
