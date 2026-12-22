@@ -5,6 +5,19 @@
   const POSITION = { PG: "Point Guard", SG: "Shooting Guard", SF: "Small Forward", PF: "Power Forward", C: "Center" };
   const EDITION = { heim: "Heim", auswaerts: "Auswärts", city: "City Edition" };
 
+  // Daten werden je Team erst beim Öffnen nachgeladen.
+  const SAISONS = ["2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"];
+  function lade(id) {
+    if (DATEN[id]) return true;
+    app.innerHTML = `<p class="leise">Lädt …</p>`;
+    const s = document.createElement("script");
+    s.src = `data/${id}.js`;
+    s.onload = route;
+    s.onerror = () => { app.innerHTML = `<p>Für dieses Team konnten die Daten nicht geladen werden. <a href="#start">Zurück</a></p>`; };
+    document.head.appendChild(s);
+    return false;
+  }
+
   const kurz = (saison) => saison.replace("-", "/");
   const abstand = (daten, saison) => {
     const keys = Object.keys(daten.saisons);
@@ -38,7 +51,7 @@
     return `<li class="spieler${p.start ? " start" : ""}">
       <span class="nr">${esc(p.nr || "?")}</span>
       <span class="wer"><b>${esc(p.name)}</b>
-        <small>${esc(POSITION[p.pos] || p.pos || "unbekannt")}</small></span>
+        <small>${esc(POSITION[p.pos] || p.pos || "unbekannt")}${p.ohne ? " · ohne Einsatz" : ""}</small></span>
       ${neu ? `<span class="neu">neu</span>` : ""}
     </li>`;
   }
@@ -58,7 +71,7 @@
   const bilanz = (s) => `<p class="bilanz"><b>${esc(s.bilanz)}</b> ${esc(s.ausgang)}</p>`;
 
   function zeitleiste(daten, t, aktiv) {
-    return `<nav class="zeit" aria-label="Saison wählen">${Object.keys(daten.saisons)
+    return `<nav class="zeit" style="--team:${t.farbe}" aria-label="Saison wählen">${Object.keys(daten.saisons)
       .map((k) => `<a href="#${t.id}-${k}"${k === aktiv ? ' aria-current="page"' : ""}>
         <b>${kurz(k)}</b><small>${abstand(daten, k)}</small></a>`)
       .join("")}</nav>`;
@@ -74,9 +87,7 @@
       .map((t) => {
         const innen = `<span>${esc(t.stadt)}</span><b>${esc(t.name)}</b>`;
         const stil = `style="--team:${t.farbe};--zweit:${t.zweit}"`;
-        return DATEN[t.id]
-          ? `<a class="team" ${stil} href="#${t.id}-${Object.keys(DATEN[t.id].saisons).at(-1)}">${innen}</a>`
-          : `<div class="team fehlt" ${stil}>${innen}<small>kommt noch</small></div>`;
+        return `<a class="team" ${stil} href="#${t.id}-${SAISONS.at(-1)}">${innen}</a>`;
       })
       .join("")}</div>`;
     app.innerHTML = `<section class="intro"><h1>Wie sah dein Team damals aus?</h1>
@@ -148,10 +159,12 @@
     const h = location.hash.slice(1);
     let m;
     let neu = "start";
-    if ((m = h.match(/^vergleich-([a-z]+)-(\d{4}-\d{2})-(\d{4}-\d{2})$/)) && DATEN[m[1]]?.saisons[m[2]] && DATEN[m[1]].saisons[m[3]]) {
+    if ((m = h.match(/^vergleich-([a-z]+)-(\d{4}-\d{2})-(\d{4}-\d{2})$/)) && team(m[1]) && SAISONS.includes(m[2]) && SAISONS.includes(m[3])) {
+      if (!lade(m[1])) return;
       neu = "vergleich";
       zeigeVergleich(team(m[1]), m[2], m[3]);
-    } else if ((m = h.match(/^([a-z]+)-(\d{4}-\d{2})$/)) && DATEN[m[1]]?.saisons[m[2]]) {
+    } else if ((m = h.match(/^([a-z]+)-(\d{4}-\d{2})$/)) && team(m[1]) && SAISONS.includes(m[2])) {
+      if (!lade(m[1])) return;
       neu = m[1];
       zeigeSaison(team(m[1]), m[2]);
     } else zeigeStart();

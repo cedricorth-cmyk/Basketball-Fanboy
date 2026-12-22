@@ -5,10 +5,10 @@ Wie sahen NBA-Teams früher aus? Kader, Trainer, Trikots sowie Zu- und Abgänge 
 
 Starten: `index.html` im Browser öffnen (kein Build nötig).
 
-Stand: Boston Celtics fertig (Daten vom 22.12.2026), die anderen 29 Teams folgen.
+Stand: alle 30 Teams (Daten vom 22.12.2026). Der automatische Abgleich mit ESPN für 2024/25 bis 2026/27 läuft noch.
 
 - `data/teams.js` – alle 30 Teams mit Farben
-- `data/bos.js` – Daten eines Teams (Muster für weitere Teams)
+- `data/<team>.js` – Daten je Team, werden beim Öffnen nachgeladen
 - `js/trikot.js` – zeichnet die Trikots als SVG
 - `js/app.js` – Ansichten und Navigation
 
