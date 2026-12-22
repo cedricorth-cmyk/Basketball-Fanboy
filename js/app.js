@@ -2,7 +2,7 @@
   const app = document.getElementById("app");
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const team = (id) => TEAMS.find((t) => t.id === id);
-  const POSITION = { PG: "Point Guard", SG: "Shooting Guard", SF: "Small Forward", PF: "Power Forward", C: "Center" };
+  const POSITION = { PG: "Point Guard", SG: "Shooting Guard", SF: "Small Forward", PF: "Power Forward", C: "Center", G: "Guard", F: "Forward", "G/F": "Guard/Forward", "F/C": "Forward/Center" };
   const EDITION = { heim: "Heim", auswaerts: "Auswärts", city: "City Edition" };
 
   // Daten werden je Team erst beim Öffnen nachgeladen.
