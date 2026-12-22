@@ -1,0 +1,92 @@
+:root {
+  --bg: #f4f1ea; --karte: #ffffff; --text: #17181a; --leise: #5f636b; --linie: #e2ddd2;
+  --titel: "Barlow Condensed", "Arial Narrow", sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #101113; --karte: #1a1c1f; --text: #f1efe9; --leise: #a2a6ae; --linie: #2c2f34; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 "Barlow", system-ui, sans-serif; }
+h1, h2, h3 { font-family: var(--titel); line-height: 1.1; text-transform: uppercase; letter-spacing: .01em; }
+h2 { font-size: 1.7rem; margin: 2.2rem 0 .8rem; }
+h3 { font-size: 1.15rem; margin: 1.4rem 0 .6rem; }
+h3 small { font: 400 .85rem "Barlow", sans-serif; text-transform: none; color: var(--leise); margin-left: .4rem; }
+a { color: inherit; }
+.kopf, main, .fuss { max-width: 1040px; margin: 0 auto; padding-inline: 16px; }
+.kopf { padding-block: 14px; }
+.marke { font: 800 1.35rem var(--titel); text-transform: uppercase; text-decoration: none; }
+.marke span { color: #e8702a; }
+.fuss { padding-block: 32px; font-size: .8rem; color: var(--leise); }
+.leise { color: var(--leise); font-size: .9rem; }
+
+.intro h1 { font-size: clamp(2.2rem, 8vw, 3.6rem); margin: .6rem 0 0; }
+.teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.team { display: flex; flex-direction: column; justify-content: flex-end; min-height: 96px; padding: 12px;
+  border-radius: 12px; background: var(--team); color: #fff; text-decoration: none;
+  border-bottom: 6px solid var(--zweit); }
+.team span { font-size: .8rem; opacity: .85; }
+.team b { font: 800 1.45rem/1.05 var(--titel); text-transform: uppercase; }
+.team small { font-size: .75rem; }
+a.team { outline: 3px solid #e8702a; outline-offset: 2px; }
+.team.fehlt { opacity: .45; }
+
+.teamkopf { background: var(--team); color: #fff; border-radius: 16px; padding: 14px 18px;
+  border-bottom: 8px solid var(--zweit); }
+.teamkopf a { font-size: .9rem; }
+.teamkopf h1 { font-size: clamp(2rem, 7vw, 3.4rem); margin: .3rem 0 0; }
+.teamkopf p { margin: .1rem 0 0; }
+
+.zeit { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; display: grid; grid-auto-flow: column;
+  grid-auto-columns: minmax(92px, 1fr); gap: 6px; overflow-x: auto; padding: 10px 0; background: var(--bg); }
+.zeit a { text-align: center; text-decoration: none; background: var(--karte); border: 1px solid var(--linie);
+  border-radius: 10px; padding: 6px 4px; }
+.zeit b { display: block; font: 700 1.15rem var(--titel); }
+.zeit small { display: block; font-size: .72rem; color: var(--leise); }
+.zeit a[aria-current] { background: #007a33; border-color: #007a33; color: #fff; }
+.zeit a[aria-current] small { color: #fff; }
+
+.bilanz { font-size: 1.1rem; margin: 1rem 0 .2rem; }
+.bilanz b { font: 800 2rem var(--titel); margin-right: .5rem; }
+.trainer { margin: 0 0 .8rem; }
+.knopf { display: inline-block; text-decoration: none; border: 2px solid var(--team); border-radius: 999px;
+  padding: 6px 16px; font-weight: 600; }
+
+.trikots { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.trikots figure { margin: 0; background: var(--karte); border: 1px solid var(--linie); border-radius: 12px; padding: 12px; }
+.trikot { display: block; width: 100%; max-width: 170px; margin: 0 auto; }
+.trikots figcaption { font-size: .82rem; margin-top: 8px; }
+.trikots figcaption b, .trikots figcaption span, .trikots figcaption em { display: block; }
+.trikots figcaption span { color: var(--leise); }
+.trikots figcaption em { color: #c2601d; font-style: normal; }
+.leer { min-height: 170px; display: grid; place-items: center; color: var(--leise); }
+
+.kader { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.spieler { display: flex; align-items: center; gap: 10px; background: var(--karte); border: 1px solid var(--linie);
+  border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.spieler.start { border-left: 6px solid var(--team); }
+.nr { font: 800 1.5rem var(--titel); min-width: 2.2ch; text-align: center; }
+.wer { flex: 1; min-width: 0; }
+.wer b { display: block; line-height: 1.2; overflow-wrap: anywhere; }
+.wer small { color: var(--leise); }
+.neu { font-size: .7rem; font-weight: 600; background: #e8702a; color: #fff; border-radius: 6px; padding: 1px 6px; }
+
+.wechsel { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.wechsel > div { background: var(--karte); border: 1px solid var(--linie); border-radius: 12px; padding: 0 14px 12px; }
+.kam { border-top: 4px solid #1f9d55 !important; }
+.ging { border-top: 4px solid #c8433a !important; }
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { border: 1px solid var(--linie); border-radius: 999px; padding: 2px 10px; font-size: .9rem; }
+
+.vergleich { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.spalte select { width: 100%; font: inherit; padding: 8px; border-radius: 8px; background: var(--karte); color: var(--text); }
+.spalte .trikots { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); margin-bottom: 12px; }
+.spalte .trikots figure { padding: 6px; }
+.spalte .trikots figcaption span, .spalte .trikots figcaption em { display: none; }
+.kader.schmal { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.kader.schmal .spieler { padding: 4px 8px; gap: 6px; }
+.kader.schmal .nr { font-size: 1.1rem; }
+.kader.schmal .wer b { font-size: .9rem; }
+.spieler.beide { background: color-mix(in srgb, var(--team) 18%, var(--karte)); }
+details { margin-top: 1.5rem; font-size: .9rem; }
