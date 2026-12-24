@@ -3,10 +3,10 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const team = (id) => TEAMS.find((t) => t.id === id);
   const POSITION = { PG: "Point Guard", SG: "Shooting Guard", SF: "Small Forward", PF: "Power Forward", C: "Center", G: "Guard", F: "Forward", "G/F": "Guard/Forward", "F/C": "Forward/Center" };
-  const EDITION = { heim: "Heim", auswaerts: "Auswärts", city: "City Edition" };
+  const EDITION = { heim: "Heim", auswaerts: "Auswärts", city: "City Edition", statement: "Statement Edition", classic: "Classic Edition", earned: "Earned Edition" };
 
   // Daten werden je Team erst beim Öffnen nachgeladen.
-  const SAISONS = ["2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"];
+  const SAISONS = ["2016-17", "2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"];
   function lade(id) {
     if (DATEN[id]) return true;
     app.innerHTML = `<p class="leise">Lädt …</p>`;
@@ -40,7 +40,7 @@
     return `<div class="trikots">${s.trikots
       .map((t) => {
         const art = t.titel || EDITION[t.art] || t.art;
-        const svg = t.basis ? trikotSVG(t, esc(nummer), `Trikot ${esc(art)}`) : `<div class="leer">unbekannt</div>`;
+        const svg = t.basis ? trikotSVG(t, esc(nummer), `Trikot ${esc(art)}`) : `<div class="leer">${/^Keine /.test(t.titel) ? "gab es nicht" : "unbekannt"}</div>`;
         return `<figure>${svg}<figcaption><b>${esc(art)}</b>${t.idee ? `<span>${esc(t.idee)}</span>` : ""}
           ${t.unsicher ? `<em>Details unsicher</em>` : ""}</figcaption></figure>`;
       })
@@ -91,7 +91,7 @@
       })
       .join("")}</div>`;
     app.innerHTML = `<section class="intro"><h1>Wie sah dein Team damals aus?</h1>
-      <p>Team wählen und bis zu fünf Jahre zurückreisen: Kader, Trainer, Trikots.</p></section>
+      <p>Team wählen und bis zu zehn Jahre zurückreisen: Kader, Trainer, Trikots.</p></section>
       ${gruppe("Ost", "Eastern Conference")}${gruppe("West", "Western Conference")}`;
   }
 

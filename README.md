@@ -1,7 +1,7 @@
 # Basketball-Fanboy
 ## Basketball Zeitreise
 
-Wie sahen NBA-Teams früher aus? Kader, Trainer, Trikots sowie Zu- und Abgänge von 2021/22 bis heute.
+Wie sahen NBA-Teams früher aus? Kader, Trainer, Trikots sowie Zu- und Abgänge von 2016/17 bis heute.
 
 Starten: `index.html` im Browser öffnen (kein Build nötig).
 

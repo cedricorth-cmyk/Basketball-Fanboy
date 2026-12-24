@@ -37,7 +37,7 @@ a.team:hover, a.team:focus-visible { outline: 3px solid #e8702a; outline-offset:
 .teamkopf p { margin: .1rem 0 0; }
 
 .zeit { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; display: grid; grid-auto-flow: column;
-  grid-auto-columns: minmax(92px, 1fr); gap: 6px; overflow-x: auto; padding: 10px 0; background: var(--bg); }
+  grid-auto-columns: minmax(82px, 1fr); gap: 6px; overflow-x: auto; padding: 10px 0; background: var(--bg); }
 .zeit a { text-align: center; text-decoration: none; background: var(--karte); border: 1px solid var(--linie);
   border-radius: 10px; padding: 6px 4px; }
 .zeit b { display: block; font: 700 1.15rem var(--titel); }
