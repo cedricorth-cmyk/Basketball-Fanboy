@@ -100,8 +100,10 @@
         text-anchor="middle" textLength="${breite}" lengthAdjust="spacingAndGlyphs"
         ${t.schraeg ? `transform="rotate(-8 100 ${y - 8})"` : ""}>${esc(wort)}</text>`;
     }
+    // Kleine Nummern auf Brusthöhe dürfen nicht über den Armausschnitt ragen.
+    const nummerX = t.nummerY < 100 ? Math.min(122, Math.max(78, t.nummerX || 100)) : t.nummerX || 100;
     const patch = t.patch
-      ? `<circle cx="65" cy="46" r="8" fill="#111" stroke="#fff"/><text x="65" y="50.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">${esc(t.patch)}</text>`
+      ? `<circle cx="74" cy="44" r="8" fill="#111" stroke="#fff"/><text x="74" y="48.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">${esc(t.patch)}</text>`
       : "";
     const grund = t.verlauf
       ? `<linearGradient id="${id}_grund" x1="0" y1="0" x2="0" y2="1">${t.verlauf
@@ -126,7 +128,7 @@
       </g>
       <path d="${FORM}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>
       ${schriftzug}
-      <text x="${t.nummerX || 100}" y="${t.nummerY || 180}" style="font-family:${SCHRIFT.block};font-weight:800"
+      <text x="${nummerX}" y="${t.nummerY || 180}" style="font-family:${SCHRIFT.block};font-weight:800"
         font-size="${t.nummerGroesse || 66}" fill="${t.nummerFarbe}" ${nrKontur} text-anchor="middle">${esc(nummer)}</text>
       ${patch}
     </svg>`;
